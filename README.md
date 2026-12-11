@@ -375,71 +375,20 @@ delisting exactly once, lagged risk, independent inputs and rejection of old
 shared-KF-risk manifests. `validation.py` is only the historical layout-migration
 audit; its old numerical-equality baseline is not the current scientific policy.
 
-## Presentation and final-submission reproduction
+## Final-submission reproduction
 
-Open [report/presentation.html](report/presentation.html) offline. Use arrow keys
-for the 10 main slides, N for the English script, and A for the unpresented Q&A
-appendix. Start rehearsal explicitly; the clock warns at 7:30 and stops at 8:00.
-Suggested speaker allocation and cumulative handoff times are in
-[report/speaker_notes.md](report/speaker_notes.md). Actual delivery must be rehearsed;
-a word-count estimate cannot guarantee an individual speaker's pace.
+The [final manuscript](report/manuscript/main.tex) and
+[compilation instructions](report/manuscript/README.md) remain in the repository.
+Rebuild the research results with `python run_all.py` after obtaining the
+authorized local caches described above.
 
-`python run_all.py` rebuilds every numerical input and regenerates the HTML deck,
-its JSON evidence and the script. No notebook, committed old result or external
-web service is required once licensed caches are available. A grader can trace
-slide values through `report/deck_data.json` to fingerprinted CSV inputs. Published
-paper Table 3 values are explicit labelled references in `configs/config.yaml`,
-not estimates produced by our code. Original and current dates are disclosed.
+Presentation decks, generated presentation evidence, speaker scripts and the
+presentation checklist are temporarily local-only and ignored by Git. Local
+generation tools remain in `src/` and `scripts/`; rebuilding may recreate these
+ignored files without publishing them. Research code and manuscript files are
+unchanged by this cleanup.
 
-Approximate local runtimes (hardware/cache dependent):
-
-- 01 verification: 5–30 seconds; initial licensed WRDS acquisition can take hours.
-- 02 unchanged build: seconds; forced century-scale reconstruction: roughly 2–5 minutes.
-- 03/04 reports and all stock-account fee scenarios: roughly 2–5 minutes cold;
-  cached exports are substantially faster. First GARCH forecasts add roughly 20–60 seconds.
-- Daily execution comparison (four strategies, 0/10bp, endpoint branches): roughly
-  6–10 minutes cold on the frozen local sample; full cold pipeline roughly 10–15
-  minutes. Verified warm reuse avoids replay.
-- 20 HTML/evidence/script generation: roughly 1–5 seconds.
-- Full unit tests: roughly 5–15 seconds; optional Notebook 01–07 validation: 1–3 minutes.
-
-The PowerPoint companion is `report/presentation.pptx`. It has editable tables,
-charts and speaker notes derived from the same `deck_data.json`. Re-export with
-`node scripts/21_export_pptx.mjs .` in a Node environment providing
-`@oai/artifact-tool`; `ARTIFACT_TOOL_ENTRY` can point at its installed entry module.
-That optional export dependency is separate from reproducing all slide numbers
-and the complete HTML version with Python. No Node dependency is needed to view
-or present the HTML offline.
-
-Numerical/figure map:
-
-- Slides 2–3 paper references: config `paper.table3`, supplied author manuscript Table 3.
-- Slide 3 regenerated gross replication: `data/processed/stock_study/metrics.csv`,
-  `method=gross`, common historical window; produced by stages 03/04 and `study.py`.
-- Slides 6–7: the same metrics, `method=funded_account`, one-way 10bp, identical dates.
-- Slide 8: monthly versus next-close Sharpe, from the study metrics and
-  `results/extension/execution/metrics.csv` (10bp; optional actual-endpoint liquidation).
-- Slide 9: `results/extension/execution/endpoints.csv`; assumptions and source coverage
-  in `assumptions.json`. The dated current-provider terminal audit is fingerprinted.
-- Q&A appendix A1–A3: formation, missing-price/return, delisting and execution policies;
-  Notebook 03 section 1 and `CIZ_FLAGS.md` document the full field-specific rules.
-- Appendix A4–A5: full four-model next-close results on both aligned windows.
-- Appendix A6: source and residual audit; A7: original monthly 0/10/50bp sensitivity;
-  A8: forecast accuracy/HAC; A9: metric definitions and interpretation.
-- Complete machine-readable monthly/execution metrics and endpoints are copied to
-  `results/extension/tables/presentation/`; the script includes every appendix table.
-- HTML bar figures and native PowerPoint charts use those exact table values;
-  the complete evidence payload is `results/extension/tables/presentation/evidence.json`.
-
-Optional distribution/window/decay, leverage and bootstrap robustness tools remain
-separate experiments. They are not needed to regenerate a number in the main deck.
-Use 06 before 05/07, then 10/11 and 19 for legacy forecast-comparison figures;
-12 precedes 15/16; 16 precedes 17/18. All calculations now live in `src`, with
-scientific experiment settings in the YAML and results under `results/extension`.
-Checkpoint 1 was reported by the team as 100; no additional corrective feedback
-was supplied. See [report/requirements_status.md](report/requirements_status.md).
-
-### Execution realism sensitivity (separate from replication)
+## Execution realism sensitivity (separate from replication)
 
 The original monthly paper account remains unchanged. The independent daily
 account in `src/momentum_risk_project/execution.py` separates month-end decisions
